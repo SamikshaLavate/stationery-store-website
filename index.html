@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gurudatta Stationery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
+<style>
+
+:root{
+--primary:#6C63FF;
+--secondary:#00C9A7;
+--white:#fff;
+}
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(-45deg,#6C63FF,#00C9A7,#6C63FF,#00C9A7);
+background-size:400% 400%;
+animation:gradientMove 10s ease infinite;
+color:#fff;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+align-items:center;
+padding:15px 8%;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+z-index:999;
+}
+
+/* LOGO */
+.logo{
+flex:1;
+}
+
+/* CENTER MENU */
+.nav-links{
+flex:1;
+display:flex;
+justify-content:center;
+gap:40px;
+list-style:none;
+}
+@media(max-width:768px){
+
+.menu-toggle{
+display:flex;
+}
+
+.nav-links{
+position:absolute;
+top:70px;
+right:0;
+width:220px;
+background:#0f172a;
+flex-direction:column;
+display:none;
+padding:20px;
+}
+
+.nav-links.show{
+display:flex;
+}
+
+}
+
+/* TOGGLE RIGHT */
+.menu-toggle{
+flex:1;
+display:flex;
+justify-content:flex-end;
+font-size:26px;
+cursor:pointer;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:space-around;
+align-items:center;
+position:relative;
+overflow:hidden;
+}
+
+#particles-js{
+position:absolute;
+width:100%;
+height:100%;
+z-index:0;
+}
+
+.hero-box{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+z-index:1;
+}
+
+.typing{font-size:22px;margin:15px 0;}
+
+.hero-image img{
+width:320px;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-25px)}
+}
+
+.btn{
+background:#fff;
+color:#000;
+padding:14px 35px;
+border-radius:40px;
+font-weight:600;
+text-decoration:none;
+display:inline-block;
+}
+
+.btn:hover{
+box-shadow:0 0 20px #fff,0 0 60px #00C9A7;
+}
+
+.status{
+margin:15px 0;
+padding:8px 18px;
+border-radius:20px;
+display:inline-block;
+font-weight:600;
+}
+
+.scroll-down{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+width:30px;height:50px;
+border:2px solid #fff;
+border-radius:20px;
+}
+
+.scroll-down::before{
+content:"";
+position:absolute;
+top:10px;
+left:50%;
+width:6px;height:6px;
+background:#fff;border-radius:50%;
+transform:translateX(-50%);
+animation:scroll 1.5s infinite;
+}
+
+@keyframes scroll{
+0%{opacity:0;top:10px}
+50%{opacity:1}
+100%{opacity:0;top:30px}
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:30px;border-radius:20px;
+text-align:center;
+transition:.4s;
+}
+
+.card:hover{transform:scale(1.05);}
+
+footer{text-align:center;padding:30px;}
+
+@media(max-width:768px){
+.hero{flex-direction:column;text-align:center;}
+.hero-image img{width:220px;margin-top:20px;}
+}
+#contact{
+background:rgba(255,255,255,0.1);
+}
+
+.contact-container{
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.contact-info{
+flex:1;
+}
+
+.contact-map{
+flex:1;
+}
+
+.contact-info p{
+font-size:18px;
+margin:10px 0;
+}
+
+.contact-info i{
+margin-right:10px;
+color:#00C9A7;
+}
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+font-size:26px;
+width:60px;height:60px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+text-decoration:none;
+z-index:999;
+box-shadow:0 0 15px #25D366;
+}
+
+.whatsapp-float:hover{
+transform:scale(1.1);
+}
+#gallery{
+text-align:center;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.gallery img{
+width:100%;
+border-radius:20px;
+cursor:pointer;
+transition:.4s;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.gallery img:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px #00C9A7;
+}
+
+/* LIGHTBOX */
+
+#lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#lightbox img{
+max-width:80%;
+max-height:80%;
+border-radius:20px;
+}
+
+#lightbox span{
+position:absolute;
+top:30px;
+right:40px;
+font-size:40px;
+color:white;
+cursor:pointer;
+}
+.order-form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.order-form input,
+.order-form textarea{
+padding:12px;
+border-radius:10px;
+border:none;
+}
+html{
+scroll-behavior:smooth;
+}
+.nav-links a.active{
+color:#00C9A7;
+border-bottom:2px solid #00C9A7;
+}
+.light-mode{
+background:#f1f5f9;
+color:#000;
+}
+#topBtn{
+position:fixed;
+bottom:90px;
+right:25px;
+background:#00C9A7;
+border:none;
+padding:12px 16px;
+border-radius:50%;
+color:#fff;
+font-size:18px;
+display:none;
+cursor:pointer;
+}
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+#why{
+padding:70px 8%;
+text-align:center;
+}
+
+#why h2{
+font-size:32px;
+margin-bottom:40px;
+}
+#why .card:hover{
+box-shadow:0 0 20px #00C9A7;
+}
+#reviews, #payment{
+padding:60px 8%;
+text-align:center;
+}
+.hero-image img{
+width:300px;
+}
+#services{
+padding:70px 8%;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<a href="https://wa.me/919XXXXXXXXX" 
+class="whatsapp-float" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<body>
+
+<nav>
+
+<h3 class="logo">
+📚 Gurudatta <span style="color:#00C9A7;">Stationery</span>
+</h3>
+<ul class="nav-links" id="navLinks">
+<li><a href="#services">Services</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#order">Order</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div id="clock"></div>
+<div id="particles-js"></div>
+
+<div class="hero-box">
+<h1>Gurudatta Stationery</h1>
+<h2 class="typing"></h2>
+<div class="status" id="shopStatus"></div>
+<a href="#order" class="btn magnetic">Order Now</a>
+</div>
+
+<div class="hero-image">
+<img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" id="tilt">
+</div>
+
+<div class="scroll-down"></div>
+
+</section>
+<!-- SERVICES -->
+<section id="services">
+<h2 style="text-align:center; margin-bottom:40px;">Our Services</h2>
+
+<div class="services">
+
+<!-- Counter Cards -->
+<div class="card">
+<h2 class="counter" data-target="500">0</h2>
+<p>Happy Customers</p>
+</div>
+
+<div class="card">
+<h2 class="counter" data-target="1200">0</h2>
+<p>Printouts Done</p>
+</div>
+
+<div class="card">
+<h2 class="counter" data-target="350">0</h2>
+<p>Laminations</p>
+</div>
+
+<div class="card">
+<h2 class="counter" data-target="5">0</h2>
+<p>Years Experience</p>
+</div>
+
+<!-- Service List Cards -->
+<div class="card">🖨️ Printout</div>
+<div class="card">📄 Xerox</div>
+<div class="card">📚 Binding</div>
+<div class="card">🛡️ Lamination</div>
+<div class="card">📸 Photo Print</div>
+
+</div>
+</section>
+
+<section id="why">
+<h2>Why Choose Us?</h2>
+<div class="services">
+<div class="card">⚡ Fast Service</div>
+<div class="card">💰 Affordable Rates</div>
+<div class="card">🎯 Quality Work</div>
+<div class="card">⭐ Trusted by 500+ Students</div>
+</div>
+</section>
+<section id="reviews">
+<h2>Customer Reviews</h2>
+<div class="services">
+
+<div class="card">"Best print quality!" ⭐⭐⭐⭐⭐</div>
+<div class="card">"Very fast service." ⭐⭐⭐⭐⭐</div>
+<div class="card">"Affordable rates." ⭐⭐⭐⭐⭐</div>
+
+</div>
+</section>
+<!-- GALLERY SECTION -->
+<section id="gallery">
+<h2>Our Shop Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://i.pinimg.com/1200x/2e/50/9e/2e509efca6582472640dc54e1480e332.jpg" onclick="openLightbox(this.src)">
+<img src="https://i.pinimg.com/1200x/64/1c/49/641c4920a6d8c46bd3b35a2dc5e1edd7.jpg" onclick="openLightbox(this.src)">
+<img src="https://i.pinimg.com/736x/10/28/a9/1028a9f9c45ec2aa1f6d17bbcdc5b34f.jpg" onclick="openLightbox(this.src)">
+<img src="https://i.pinimg.com/736x/9c/c8/8e/9cc88ea1cbb817465cea54cbdc11b7ae.jpg" onclick="openLightbox(this.src)">
+
+</div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+<span onclick="closeLightbox()">×</span>
+<img id="lightbox-img">
+</div>
+<!-- ORDER SECTION -->
+<section id="order">
+<h2>Place Your Order</h2>
+
+<form class="order-form" onsubmit="sendToWhatsApp(); return false;">
+
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<textarea id="orderDetails" placeholder="Order Details"></textarea>
+
+<button class="btn">Send Order</button>
+
+</form>
+</section>
+<section id="payment">
+<h2>Pay Online</h2>
+<div style="text-align:center;">
+
+<img src="your-qr-image.jpg" width="200">
+<p>UPI / PhonePe / Google Pay Accepted</p>
+
+</div>
+</section>
+<!-- CONTACT SECTION -->
+<section id="contact">
+<h2>Contact Us</h2>
+
+<div class="contact-container">
+
+<div class="contact-info">
+<p><i class="fas fa-phone"></i> +91 9XXXXXXXXX</p>
+<p><i class="fas fa-envelope"></i> gurudattastationery@gmail.com</p>
+<p><i class="fas fa-map-marker-alt"></i> Talegaon Dabhade, Varale Phata </p>
+
+<a href="https://wa.me/919XXXXXXXXX" target="_blank" class="btn">Chat on WhatsApp</a>
+<a href="tel:+919XXXXXXXXX" class="btn" style="margin-top:10px;">Call Now</a>
+</div>
+
+<div class="contact-map">
+<iframe 
+src="https://www.google.com/maps?q=Chinchwad%20Pune&output=embed"
+width="100%" height="250" style="border-radius:15px;border:none;">
+</iframe>
+</div>
+
+</div>
+</section>
+<button onclick="topFunction()" id="topBtn">⬆</button>
+<footer>
+<p>© 2026 Gurudatta Stationery</p>
+</footer>
+
+<script>
+
+/* PARTICLES */
+particlesJS("particles-js",{
+particles:{number:{value:70},size:{value:3},move:{speed:2},line_linked:{enable:true}}
+});
+
+/* TYPING TEXT */
+let text=["Print Out","Xerox","Lamination","Online Form"];
+let count=0,index=0,currentText="",letter="";
+(function type(){
+if(count===text.length){count=0;}
+currentText=text[count];
+letter=currentText.slice(0,++index);
+document.querySelector(".typing").textContent=letter;
+if(letter.length===currentText.length){count++;index=0;}
+setTimeout(type,120);
+})();
+
+/* SHOP STATUS */
+let hour=new Date().getHours();
+let status=document.getElementById("shopStatus");
+
+if(hour>=9 && hour<21){
+status.innerHTML="🟢 Open Now (8:30AM – 10PM)";
+status.style.background="#00C853";
+}
+else{
+status.innerHTML="🔴 Closed";
+status.style.background="#ff1744";
+}
+
+/* TILT */
+VanillaTilt.init(document.querySelector("#tilt"),{
+max:15,speed:400,glare:true,"max-glare":0.3
+});
+
+/* NAV SCROLL */
+window.addEventListener("scroll",()=>{
+document.querySelector("nav").classList.toggle("scrolled",window.scrollY>50);
+});
+
+</script>
+<script>
+function openLightbox(src){
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("lightbox-img").src=src;
+}
+
+function closeLightbox(){
+document.getElementById("lightbox").style.display="none";
+}
+</script>
+<script>
+function sendToWhatsApp(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let order=document.getElementById("orderDetails").value;
+
+let msg=`New Order%0AName: ${name}%0APhone: ${phone}%0AOrder: ${order}`;
+
+window.open(`https://wa.me/919XXXXXXXXX?text=${msg}`,'_blank');
+}
+</script>
+<script>
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+const sections=document.querySelectorAll("section");
+const navLinks=document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll",()=>{
+let current="";
+
+sections.forEach(section=>{
+const sectionTop=section.offsetTop;
+if(pageYOffset>=sectionTop-200){
+current=section.getAttribute("id");
+}
+});
+
+navLinks.forEach(a=>{
+a.classList.remove("active");
+if(a.getAttribute("href")==="#"+current){
+a.classList.add("active");
+}
+});
+});
+function toggleMode(){
+document.body.classList.toggle("light-mode");
+}
+window.onscroll=function(){
+document.getElementById("topBtn").style.display=
+window.scrollY>300?"block":"none";
+};
+
+function topFunction(){
+window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".reveal").forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add("active");
+}
+});
+});
+
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+counter.innerText="0";
+
+const update=()=>{
+const target=+counter.getAttribute("data-target");
+const c=+counter.innerText;
+
+const inc=target/200;
+
+if(c<target){
+counter.innerText=Math.ceil(c+inc);
+setTimeout(update,10);
+}
+else{
+counter.innerText=target;
+}
+};
+
+update();
+});
+document.querySelectorAll(".magnetic").forEach(btn=>{
+btn.addEventListener("mousemove",e=>{
+let x=e.offsetX;
+let y=e.offsetY;
+btn.style.transform=`translate(${x/8}px,${y/8}px)`;
+});
+btn.addEventListener("mouseleave",()=>{
+btn.style.transform="translate(0,0)";
+});
+});
+setInterval(()=>{
+document.getElementById("clock").innerHTML=
+new Date().toLocaleTimeString();
+},1000);
+</script>
+</body>
+</html>
